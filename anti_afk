@@ -1,0 +1,26 @@
+local p = game:GetService("Players").LocalPlayer
+local vu = game:GetService("VirtualUser")
+local gui = Instance.new("ScreenGui", p.PlayerGui)
+local btn = Instance.new("TextButton", gui)
+
+btn.Size = UDim2.new(0,100,0,30)
+btn.Position = UDim2.new(0,10,0,10)
+btn.Text = "Anti-AFK: OFF"
+
+local on = false
+local conn
+
+btn.MouseButton1Click:Connect(function()
+    on = not on
+    btn.Text = "Anti-AFK: " .. (on and "ON" or "OFF")
+    if on then
+        conn = p.Idled:Connect(function()
+            vu:Button2Down(Vector2.new(), workspace.CurrentCamera.CFrame)
+            wait(1)
+            vu:Button2Up(Vector2.new(), workspace.CurrentCamera.CFrame)
+        end)
+    elseif conn then
+        conn:Disconnect()
+        conn = nil
+    end
+end)
